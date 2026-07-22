@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Ayaz ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(-45deg,#ff8fb1,#ffcad4,#ffe5ec,#ffd6ff);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+
+background:rgba(255,255,255,.85);
+backdrop-filter:blur(12px);
+padding:45px;
+border-radius:25px;
+width:90%;
+max-width:650px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+
+}
+
+h1{
+font-size:40px;
+margin-bottom:30px;
+color:#ff2d75;
+}
+
+#text{
+
+font-size:24px;
+line-height:1.7;
+color:#444;
+min-height:240px;
+
+}
+
+.buttons{
+
+margin-top:35px;
+display:none;
+gap:20px;
+justify-content:center;
+
+}
+
+button{
+
+padding:16px 36px;
+border:none;
+border-radius:50px;
+font-size:20px;
+cursor:pointer;
+transition:.25s;
+background:#ff4d88;
+color:white;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+
+}
+
+.popup{
+
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+
+background:white;
+padding:45px;
+border-radius:25px;
+text-align:center;
+font-size:38px;
+color:#ff2d75;
+box-shadow:0 20px 60px rgba(0,0,0,.25);
+transition:.4s;
+z-index:10;
+
+}
+
+.popup.show{
+
+transform:translate(-50%,-50%) scale(1);
+
+}
+
+.heart{
+
+position:fixed;
+font-size:30px;
+animation:float 5s linear forwards;
+pointer-events:none;
+
+}
+
+@keyframes float{
+
+from{
+
+transform:translateY(0);
+opacity:1;
+
+}
+
+to{
+
+transform:translateY(-110vh);
+opacity:0;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>❤️</h1>
+
+<div id="text"></div>
+
+<div class="buttons">
+
+<button onclick="yes()">Yes ❤️</button>
+
+<button onclick="yes()">Absolutely ❤️</button>
+
+</div>
+
+</div>
+
+<div class="popup" id="popup">
+
+<h2>Welcome to Hell ❤️</h2>
+
+<p style="margin-top:15px;font-size:22px;color:#555;">
+You're stuck with me forever now. 😌💕
+</p>
+
+</div>
+
+<script>
+
+const message=`Thank you for bearing with my fickle mind.
+
+I tried so hard to unlove you...
+
+I just couldn't.
+
+I love you so much Ayaz.
+
+Can I be your girlfriend again, please? ❤️`;
+
+let i=0;
+
+const text=document.getElementById("text");
+
+function type(){
+
+if(i<message.length){
+
+text.innerHTML+=message.charAt(i);
+
+i++;
+
+setTimeout(type,40);
+
+}
+else{
+
+document.querySelector(".buttons").style.display="flex";
+
+}
+
+}
+
+type();
+
+function yes(){
+
+document.getElementById("popup").classList.add("show");
+
+for(let i=0;i<120;i++){
+
+setTimeout(createHeart,i*25);
+
+}
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top="100vh";
+
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),5000);
+
+}
+
+</script>
+
+</body>
+</html>
